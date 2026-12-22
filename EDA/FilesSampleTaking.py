@@ -43,6 +43,7 @@ for col in ["CRSElapsedTime", "Distance"]:
     full_df[col] = full_df[col].astype("float32")
 
 full_df.to_parquet("flights_2025_clean.parquet", index=False)
+full_df.to_csv("flights_2025_clean.csv", index=False)
 
 print(f"\nSaved {len(full_df):,} rows | RAM: {full_df.memory_usage(deep=True).sum() / 1e6:.1f} MB")
 print("\nTarget balance (ArrDel15):")
