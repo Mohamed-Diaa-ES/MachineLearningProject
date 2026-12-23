@@ -23,8 +23,8 @@ for file in csv_files:
     df = df.drop(columns=["Cancelled", "Diverted"])
     
     # Sample 25,000 rows per month -> 300,000 rows total across all of 2025
-    # (Comment out the line below later if you want ALL rows)
-    df = df.sample(n=min(25_000, len(df)), random_state=42)
+    # (UN/Comment out the line below later if you want ALL rows)
+    # df = df.sample(n=min(25_000, len(df)), random_state=42)
     chunks.append(df)
     print(f"Processed {os.path.basename(file)}: {len(df):,} rows")
 
@@ -43,7 +43,7 @@ for col in ["CRSElapsedTime", "Distance"]:
     full_df[col] = full_df[col].astype("float32")
 
 full_df.to_parquet("flights_2025_clean.parquet", index=False)
-full_df.to_csv("flights_2025_clean.csv", index=False)
+# full_df.to_csv("flights_2025_clean.csv", index=False)
 
 print(f"\nSaved {len(full_df):,} rows | RAM: {full_df.memory_usage(deep=True).sum() / 1e6:.1f} MB")
 print("\nTarget balance (ArrDel15):")
