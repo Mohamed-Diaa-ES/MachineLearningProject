@@ -11,9 +11,9 @@ use_cols = [
     "Reporting_Airline", "Origin", "OriginState",
     "Dest", "DestState",
     "CRSDepTime", "CRSArrTime", "CRSElapsedTime", "Distance",
-    "Cancelled", "Diverted", "ArrDel15"
+    "Cancelled", "Diverted",
+    "ArrDel15", "ArrDelay", "ArrDelayMinutes"  
 ]
-
 chunks = []
 for file in csv_files:
     df = pd.read_csv(file, usecols=use_cols, low_memory=False)
