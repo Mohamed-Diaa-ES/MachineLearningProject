@@ -11,9 +11,9 @@ use_cols = [
     "Reporting_Airline", "Origin", "OriginState",
     "Dest", "DestState",
     "CRSDepTime", "CRSArrTime", "CRSElapsedTime", "Distance",
-    "DepDelay", "TaxiOut",                      # <-- new takeoff features
+    "DepDelay", "TaxiOut",                      
     "Cancelled", "Diverted",
-    "ArrDel15", "ArrDelay", "ArrDelayMinutes"   # <-- targets only
+    "ArrDel15", "ArrDelay", "ArrDelayMinutes"   
 ]
 
 chunks = []
