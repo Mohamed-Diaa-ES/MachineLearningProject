@@ -20,7 +20,6 @@ chunks = []
 for file in csv_files:
     df = pd.read_csv(file, usecols=use_cols, low_memory=False)
     
-    # Keep only completed, non-diverted flights with valid targets & features
     df = df[
         (df["Cancelled"] == 0) &
         (df["Diverted"] == 0) &
